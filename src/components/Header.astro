@@ -7,8 +7,9 @@ const items = (['services', 'agencies', 'projects', 'about'] as const).map((p) =
 ---
 <header class="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
   <div class="container-x flex h-16 items-center justify-between gap-4">
-    <a href={href(lang, '')} class="flex items-center gap-2 font-bold tracking-wide text-olive-900">
-      <img src="/favicon.svg" alt="" width="28" height="28" /> OLIVEE
+    <a href={href(lang, '')} class="flex items-center gap-2" aria-label="OLIVEE">
+      <img src="/favicon.svg" alt="" width="32" height="32" />
+      <img src="/logo.svg" alt="OLIVEE" height="30" width="80" class="h-[30px] w-auto" />
     </a>
     <nav class="hidden items-center gap-6 text-sm md:flex" aria-label="Main">
       {items.map(({ p, label }) => (
