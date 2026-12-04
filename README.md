@@ -30,19 +30,23 @@ npm run dev      # apre http://localhost:4321
 npm run build    # crea la cartella dist/ da pubblicare
 ```
 
-## Pubblicazione su Cloudflare Pages (una volta sola)
+## Pubblicazione su Cloudflare (già fatta)
 
-1. Cloudflare → Workers & Pages → Create → Pages → **Connect to Git** → scegli `olivee-dev/olivee-site`.
-2. Impostazioni di build:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Variabile d'ambiente: `NODE_VERSION` = `22`
-3. Save and Deploy. Dopo circa un minuto il sito è su `olivee-site.pages.dev`.
-4. Nel progetto Pages → **Custom domains** → aggiungi `olivee.dev` e `www.olivee.dev`.
-   Il dominio è già su Cloudflare, quindi i DNS si configurano da soli.
+Il sito è un progetto **Workers** di Cloudflare collegato a questo repository
+(Cloudflare ha unito Pages dentro Workers). La configurazione è nel file `wrangler.jsonc`:
+pubblica solo i file statici della cartella `dist/`, senza codice server.
 
-Da quel momento ogni modifica caricata su GitHub (branch `main`) viene pubblicata da sola.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Indirizzo provvisorio: https://olivee-site.amministrazione-olivee.workers.dev
+
+Ogni modifica caricata su GitHub (branch `main`) viene pubblicata da sola.
+
+### Collegare olivee.dev (una volta sola)
+
+Cloudflare → Workers & Pages → `olivee-site` → **Settings** → **Domains & Routes** → **Add** →
+**Custom domain** → `olivee.dev` → Add. Ripeti con `www.olivee.dev`.
+Il certificato HTTPS arriva da solo in pochi minuti.
 
 ## Email info@olivee.dev (gratis)
 
@@ -53,9 +57,9 @@ Per rispondere da Gmail con quell'indirizzo: Gmail → Impostazioni → Account 
 ## Modulo contatti (gratis)
 
 1. Vai su web3forms.com, inserisci `info@olivee.dev` e ricevi una "access key" via email.
-2. Cloudflare Pages → il progetto → Settings → **Variables and Secrets** → aggiungi
-   `PUBLIC_WEB3FORMS_KEY` con quella chiave, per l'ambiente Production.
-3. Rifai il deploy (Deployments → Retry deployment).
+2. Cloudflare → Workers & Pages → `olivee-site` → Settings → **Build** → **Variables and secrets** (sono le variabili
+   usate durante la build) → aggiungi `PUBLIC_WEB3FORMS_KEY` con quella chiave.
+3. Rifai il deploy (Deployments → riesegui l'ultima build), oppure carica una modifica qualsiasi su GitHub.
 
 Finché la chiave non c'è, il pulsante "Invia" apre il programma di posta del visitatore con il messaggio già scritto.
 
