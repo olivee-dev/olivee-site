@@ -49,14 +49,14 @@ export const ui: Record<Lang, Dict> = {
       services: { title: 'Services · OLIVEE', description: 'Laravel and PHP development, WordPress and WooCommerce, white-label maintenance, fractional technical lead, automation and data entry.' },
       agencies: { title: 'White-label WordPress maintenance for web agencies · OLIVEE', description: 'Updates, backups, uptime monitoring, security checks and monthly reports under your brand. Fixed monthly price per site.' },
       projects: { title: 'Projects · OLIVEE', description: 'Selected work: marketplaces, payment portals, WordPress plugins and enterprise PHP back-ends.' },
-      about: { title: 'About · OLIVEE', description: 'OLIVEE is a small, fully remote software company based in Italy, led by a developer with 20+ years of experience.' },
+      about: { title: 'About · OLIVEE', description: 'OLIVEE is a small, fully remote software company based in Italy, led by a developer with 25+ years of experience.' },
       contact: { title: 'Contact · OLIVEE', description: 'Tell us about your project. We reply within one business day, in English, Italian or Spanish.' },
       privacy: { title: 'Privacy policy · OLIVEE', description: 'How OLIVEE handles the personal data you send through this website.' },
     },
     hero: {
       kicker: 'Remote software company · Italy',
       title: 'Web applications and e-commerce that keep working.',
-      text: 'We build and maintain Laravel applications and WordPress / WooCommerce sites for companies and web agencies. Over 20 years of hands-on experience, in English, Italian and Spanish.',
+      text: 'We build and maintain Laravel applications and WordPress / WooCommerce sites for companies and web agencies. Over 25 years of hands-on experience, in English, Italian and Spanish.',
       cta1: 'Tell us about your project',
       cta2: 'Partner with us (agencies)',
     },
@@ -73,7 +73,7 @@ export const ui: Record<Lang, Dict> = {
     why: {
       title: 'Why work with us',
       items: [
-        { t: '20+ years of experience', d: 'Hands-on development since the early 2000s, from small shops to enterprise teams.' },
+        { t: '25+ years of experience', d: 'Hands-on development since the early 2000s, from small shops to enterprise teams.' },
         { t: 'Three languages', d: 'We work with clients in English, Italian and Spanish, across Europe and the Americas.' },
         { t: 'Fixed prices', d: 'Packages with a clear scope, so you know the cost before we start.' },
         { t: 'Remote and reliable', d: 'Written updates, shared boards and code delivered to your repository.' },
@@ -107,7 +107,7 @@ export const ui: Record<Lang, Dict> = {
     about: {
       title: 'About OLIVEE',
       paragraphs: [
-        'OLIVEE is a small, fully remote software company based in Italy. It was founded by Andrea Bianchi, a full-stack developer who has been building websites and web applications for more than 20 years.',
+        'OLIVEE is a small, fully remote software company based in Italy. It was founded by Andrea Bianchi, a full-stack developer who has been building websites and web applications for more than 25 years.',
         'Over the years Andrea has worked on teams at large Italian companies and with clients in the UK and Latin America: payment portals, marketplaces, enterprise back-ends and hundreds of WordPress sites.',
         'OLIVEE turns that experience into clear services: development projects with a defined scope, maintenance with a fixed monthly price, and automation that saves our clients hours of manual work.',
       ],
@@ -145,14 +145,14 @@ export const ui: Record<Lang, Dict> = {
       services: { title: 'Servizi · OLIVEE', description: 'Sviluppo Laravel e PHP, WordPress e WooCommerce, manutenzione white label, responsabile tecnico a ore, automazioni e data entry.' },
       agencies: { title: 'Manutenzione WordPress white label per web agency · OLIVEE', description: 'Aggiornamenti, backup, monitoraggio, controlli e report mensili con il vostro marchio. Prezzo fisso mensile per sito.' },
       projects: { title: 'Progetti · OLIVEE', description: 'Lavori scelti: marketplace, portali di pagamento, plugin WordPress e back-end PHP per grandi aziende.' },
-      about: { title: 'Chi siamo · OLIVEE', description: 'OLIVEE è una piccola software house italiana che lavora da remoto, guidata da uno sviluppatore con oltre 20 anni di esperienza.' },
+      about: { title: 'Chi siamo · OLIVEE', description: 'OLIVEE è una piccola software house italiana che lavora da remoto, guidata da uno sviluppatore con oltre 25 anni di esperienza.' },
       contact: { title: 'Contatti · OLIVEE', description: 'Raccontateci il vostro progetto. Rispondiamo entro un giorno lavorativo.' },
       privacy: { title: 'Informativa privacy · OLIVEE', description: 'Come OLIVEE tratta i dati personali inviati tramite questo sito.' },
     },
     hero: {
       kicker: 'Software house da remoto · Italia',
       title: 'Applicazioni web ed e-commerce che funzionano, sempre.',
-      text: 'Sviluppiamo e manteniamo applicazioni Laravel e siti WordPress / WooCommerce per aziende e web agency. Oltre 20 anni di esperienza sul campo, in italiano, inglese e spagnolo.',
+      text: 'Sviluppiamo e manteniamo applicazioni Laravel e siti WordPress / WooCommerce per aziende e web agency. Oltre 25 anni di esperienza sul campo, in italiano, inglese e spagnolo.',
       cta1: 'Raccontateci il progetto',
       cta2: 'Collaborate con noi (agenzie)',
     },
@@ -169,7 +169,7 @@ export const ui: Record<Lang, Dict> = {
     why: {
       title: 'Perché sceglierci',
       items: [
-        { t: 'Oltre 20 anni di esperienza', d: 'Sviluppo sul campo dai primi anni 2000, dal piccolo negozio online ai team di grandi aziende.' },
+        { t: 'Oltre 25 anni di esperienza', d: 'Sviluppo sul campo dai primi anni 2000, dal piccolo negozio online ai team di grandi aziende.' },
         { t: 'Tre lingue', d: 'Lavoriamo in italiano, inglese e spagnolo, con clienti in Europa e nelle Americhe.' },
         { t: 'Prezzi fissi', d: 'Pacchetti con obiettivi chiari: sapete quanto costa prima di iniziare.' },
         { t: 'Da remoto, ma presenti', d: 'Aggiornamenti scritti, bacheche condivise e codice consegnato nel vostro repository.' },
@@ -203,7 +203,7 @@ export const ui: Record<Lang, Dict> = {
     about: {
       title: 'Chi siamo',
       paragraphs: [
-        'OLIVEE è una piccola software house italiana che lavora interamente da remoto. L’ha fondata Andrea Bianchi, sviluppatore full-stack che realizza siti e applicazioni web da oltre 20 anni.',
+        'OLIVEE è una piccola software house italiana che lavora interamente da remoto. L’ha fondata Andrea Bianchi, sviluppatore full-stack che realizza siti e applicazioni web da oltre 25 anni.',
         'Negli anni Andrea ha lavorato nei team di grandi aziende italiane e con clienti nel Regno Unito e in America Latina: portali di pagamento, marketplace, back-end aziendali e centinaia di siti WordPress.',
         'OLIVEE trasforma questa esperienza in servizi chiari: progetti di sviluppo con obiettivi definiti, manutenzione a canone fisso e automazioni che fanno risparmiare ai clienti ore di lavoro manuale.',
       ],
@@ -241,14 +241,14 @@ export const ui: Record<Lang, Dict> = {
       services: { title: 'Servicios · OLIVEE', description: 'Desarrollo Laravel y PHP, WordPress y WooCommerce, mantenimiento white label, líder técnico por horas, automatización y data entry.' },
       agencies: { title: 'Mantenimiento WordPress white label para agencias web · OLIVEE', description: 'Actualizaciones, copias de seguridad, monitoreo, controles e informes mensuales con su marca. Precio mensual fijo por sitio.' },
       projects: { title: 'Proyectos · OLIVEE', description: 'Trabajos seleccionados: marketplaces, portales de pago, plugins de WordPress y back-ends PHP empresariales.' },
-      about: { title: 'Nosotros · OLIVEE', description: 'OLIVEE es una pequeña empresa de software italiana que trabaja en remoto, dirigida por un desarrollador con más de 20 años de experiencia.' },
+      about: { title: 'Nosotros · OLIVEE', description: 'OLIVEE es una pequeña empresa de software italiana que trabaja en remoto, dirigida por un desarrollador con más de 25 años de experiencia.' },
       contact: { title: 'Contacto · OLIVEE', description: 'Cuéntenos su proyecto. Respondemos en un día hábil, en español, inglés o italiano.' },
       privacy: { title: 'Política de privacidad · OLIVEE', description: 'Cómo OLIVEE trata los datos personales enviados a través de este sitio.' },
     },
     hero: {
       kicker: 'Empresa de software remota · Italia',
       title: 'Aplicaciones web y e-commerce que siguen funcionando.',
-      text: 'Desarrollamos y mantenemos aplicaciones Laravel y sitios WordPress / WooCommerce para empresas y agencias web. Más de 20 años de experiencia práctica, en español, inglés e italiano.',
+      text: 'Desarrollamos y mantenemos aplicaciones Laravel y sitios WordPress / WooCommerce para empresas y agencias web. Más de 25 años de experiencia práctica, en español, inglés e italiano.',
       cta1: 'Cuéntenos su proyecto',
       cta2: 'Trabaje con nosotros (agencias)',
     },
@@ -265,7 +265,7 @@ export const ui: Record<Lang, Dict> = {
     why: {
       title: 'Por qué trabajar con nosotros',
       items: [
-        { t: 'Más de 20 años de experiencia', d: 'Desarrollo práctico desde inicios de los 2000, de pequeñas tiendas a equipos de grandes empresas.' },
+        { t: 'Más de 25 años de experiencia', d: 'Desarrollo práctico desde inicios de los 2000, de pequeñas tiendas a equipos de grandes empresas.' },
         { t: 'Tres idiomas', d: 'Trabajamos en español, inglés e italiano, con clientes en Europa y América.' },
         { t: 'Precios fijos', d: 'Paquetes con alcance claro: conoce el costo antes de empezar.' },
         { t: 'Remotos y confiables', d: 'Actualizaciones por escrito, tableros compartidos y código entregado en su repositorio.' },
@@ -299,7 +299,7 @@ export const ui: Record<Lang, Dict> = {
     about: {
       title: 'Nosotros',
       paragraphs: [
-        'OLIVEE es una pequeña empresa de software italiana que trabaja totalmente en remoto. La fundó Andrea Bianchi, desarrollador full-stack que crea sitios y aplicaciones web desde hace más de 20 años.',
+        'OLIVEE es una pequeña empresa de software italiana que trabaja totalmente en remoto. La fundó Andrea Bianchi, desarrollador full-stack que crea sitios y aplicaciones web desde hace más de 25 años.',
         'Andrea ha trabajado en equipos de grandes empresas italianas y con clientes en el Reino Unido y América Latina: portales de pago, marketplaces, back-ends empresariales y cientos de sitios WordPress. Vivió en Bogotá, donde también enseñó inglés.',
         'OLIVEE convierte esa experiencia en servicios claros: proyectos con alcance definido, mantenimiento con cuota mensual fija y automatizaciones que ahorran a los clientes horas de trabajo manual.',
       ],
