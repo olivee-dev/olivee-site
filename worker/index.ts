@@ -66,7 +66,14 @@ async function sendBrevo(env: Env, mail: { to: { email: string; name?: string };
       textContent: mail.text,
     }),
   });
-  if (!res.ok) throw new Error(`Brevo ${res.status}: ${await res.text()}`);
+  if (!res.ok) {
+    const body = await res.text();
+    let code = '';
+    try { code = (JSON.parse(body) as { code?: string }).code ?? ''; } catch {}
+    const err = new Error(`Brevo ${res.status}: ${body}`) as Error & { short?: string };
+    err.short = `brevo_${res.status}${code ? '_' + code : ''}`;
+    throw err;
+  }
 }
 
 async function handleContact(request: Request, env: Env): Promise<Response> {
@@ -115,7 +122,8 @@ async function handleContactInner(request: Request, env: Env): Promise<Response>
     await sendBrevo(env, { to: { email: env.NOTIFY_TO, name: 'OLIVEE' }, replyTo: { email: sub.email, name: sub.name }, ...n });
   } catch (e) {
     console.error('notification failed', e);
-    return json({ success: false, error: 'send_failed' }, 502);
+    const short = (e as { short?: string }).short;
+    return json({ success: false, error: short ? `send_failed: ${short}` : 'send_failed' }, 502);
   }
   try {
     const c = confirmationEmail(sub, site);
