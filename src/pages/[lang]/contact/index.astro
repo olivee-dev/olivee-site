@@ -22,8 +22,8 @@ const field = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:bo
       <label class="text-sm font-medium">{c.company}<input name="company" autocomplete="organization" class={field} /></label>
       <label class="text-sm font-medium">{c.service}
         <select name="service" id="service" class={field}>
-          {t.services.map((s) => <option value={s.id}>{s.title}</option>)}
-          <option value="other">{c.serviceOther}</option>
+          {t.services.map((s) => <option value={s.title} data-id={s.id}>{s.title}</option>)}
+          <option value={c.serviceOther} data-id="other">{c.serviceOther}</option>
         </select>
       </label>
       <label class="text-sm font-medium">{c.message}<textarea required name="message" rows="6" class={field}></textarea></label>
@@ -38,7 +38,8 @@ const field = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:bo
     const result = document.getElementById('result') as HTMLElement;
     const select = document.getElementById('service') as HTMLSelectElement;
     const pre = new URLSearchParams(location.search).get('service');
-    if (pre && [...select.options].some((o) => o.value === pre)) select.value = pre;
+    const match = [...select.options].find((o) => o.dataset.id === pre);
+    if (match) select.value = match.value;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = new FormData(form);
