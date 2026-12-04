@@ -10,7 +10,7 @@ interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   BREVO_API_KEY: string;
   TURNSTILE_SECRET?: string;
-  TURNSTILE_HOSTNAMES: string;
+  TURNSTILE_HOSTNAMES?: string;
   NOTIFY_TO: string;
   FROM_EMAIL: string;
   FROM_NAME: string;
@@ -25,13 +25,14 @@ function json(body: unknown, status = 200) {
 }
 
 const TURNSTILE_ACTION = 'contact';
+const DEFAULT_HOSTNAMES = 'olivee.dev,www.olivee.dev,olivee-site.amministrazione-olivee.workers.dev';
 
 async function verifyTurnstile(env: Env, token: string, ip: string | null): Promise<boolean> {
   if (!env.TURNSTILE_SECRET) {
     console.warn('TURNSTILE_SECRET not set: skipping anti-spam check');
     return true;
   }
-  const hostnames = new Set(env.TURNSTILE_HOSTNAMES.split(',').map((h) => h.trim()).filter(Boolean));
+  const hostnames = new Set((env.TURNSTILE_HOSTNAMES || DEFAULT_HOSTNAMES).split(',').map((h) => h.trim()).filter(Boolean));
   if (!token || token.length > 2048 || hostnames.size === 0) return false;
   try {
     const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
@@ -69,6 +70,15 @@ async function sendBrevo(env: Env, mail: { to: { email: string; name?: string };
 }
 
 async function handleContact(request: Request, env: Env): Promise<Response> {
+  try {
+    return await handleContactInner(request, env);
+  } catch (e) {
+    console.error('contact handler crashed', e);
+    return json({ success: false, error: 'server_error' }, 500);
+  }
+}
+
+async function handleContactInner(request: Request, env: Env): Promise<Response> {
   let data: FormData;
   try {
     data = await request.formData();
