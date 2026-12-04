@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ui, langs, href, company, type Lang, type Page } from '../i18n/ui';
+
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const { title, description } = t.meta[page];
+const site = Astro.site!.toString().replace(/\/$/, '');
+const canonical = site + href(lang, page);
+const ogLocale = { it: 'it_IT', en: 'en_US', es: 'es_ES' }[lang];
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'OLIVEE',
+  legalName: company.name,
+  url: site + '/',
+  email: company.email,
+  vatID: company.vat,
+  address: { '@type': 'PostalAddress', streetAddress: 'Via Roma 56', postalCode: '57126', addressLocality: 'Livorno', addressCountry: 'IT' },
+  founder: { '@type': 'Person', name: 'Andrea Bianchi', sameAs: company.linkedinPersonal },
+  knowsLanguage: ['it', 'en', 'es'],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={site + href(l, page)} />)}
+    <link rel="alternate" hreflang="x-default" href={site + href('en', page)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="theme-color" content="#4c5724" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header lang={lang} page={page} />
+    <main class="flex-1"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

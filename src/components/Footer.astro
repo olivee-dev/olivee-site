@@ -1,0 +1,28 @@
+---
+import { ui, href, company, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+<footer class="mt-16 border-t border-stone-200 bg-stone-50 text-sm text-stone-600">
+  <div class="container-x grid gap-8 py-10 md:grid-cols-3">
+    <div>
+      <p class="font-bold text-olive-900">OLIVEE</p>
+      <p class="mt-2">{t.footer.tagline}</p>
+      <p class="mt-2"><a class="text-olive-700 hover:underline" href={`mailto:${company.email}`}>{company.email}</a></p>
+    </div>
+    <div>
+      <p class="font-semibold text-stone-800">{t.footer.data}</p>
+      <p class="mt-2">{company.name}<br />{company.address}<br />P.IVA / VAT {company.vat}<br />REA {company.rea} · Cap. soc. {company.capital} i.v.</p>
+    </div>
+    <div class="flex flex-col gap-2">
+      <a class="hover:text-olive-700" href={href(lang, 'services')}>{t.nav.services}</a>
+      <a class="hover:text-olive-700" href={href(lang, 'agencies')}>{t.nav.agencies}</a>
+      <a class="hover:text-olive-700" href={href(lang, 'contact')}>{t.nav.contact}</a>
+      <a class="hover:text-olive-700" href={href(lang, 'privacy')}>{t.footer.privacy}</a>
+      <a class="hover:text-olive-700" href={company.linkedinPersonal} rel="noopener" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <div class="container-x border-t border-stone-200 py-4 text-xs">© {year} {company.name}. {t.footer.rights}</div>
+</footer>

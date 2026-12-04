@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, langs, type Lang } from '../../../i18n/ui';
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const p = ui[lang].privacy;
+---
+<Base lang={lang} page="privacy">
+  <section class="container-x max-w-3xl py-14">
+    <h1 class="text-3xl font-bold text-stone-900">{p.title}</h1>
+    <p class="mt-2 text-sm text-stone-500">{p.updated}</p>
+    <div class="prose-x mt-6 text-stone-700">
+      {p.sections.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}
+    </div>
+  </section>
+</Base>

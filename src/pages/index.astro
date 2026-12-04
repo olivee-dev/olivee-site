@@ -1,0 +1,24 @@
+---
+// Root: send visitors to their language (fallback English).
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OLIVEE</title>
+    <link rel="canonical" href="https://olivee.dev/en/" />
+    <link rel="alternate" hreflang="it" href="https://olivee.dev/it/" />
+    <link rel="alternate" hreflang="en" href="https://olivee.dev/en/" />
+    <link rel="alternate" hreflang="es" href="https://olivee.dev/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://olivee.dev/en/" />
+    <script is:inline>
+      var l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      location.replace('/' + (['it', 'es'].indexOf(l) >= 0 ? l : 'en') + '/');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/it/">Italiano</a> · <a href="/es/">Español</a></p>
+  </body>
+</html>
