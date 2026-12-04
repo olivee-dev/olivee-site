@@ -54,14 +54,41 @@ Cloudflare → olivee.dev → **Email** → Email Routing → attiva →
 crea l'indirizzo `info@olivee.dev` che inoltra alla tua Gmail.
 Per rispondere da Gmail con quell'indirizzo: Gmail → Impostazioni → Account → "Invia messaggio come".
 
-## Modulo contatti (gratis)
+## Modulo contatti ed email di conferma
 
-1. Vai su web3forms.com, inserisci `info@olivee.dev` e ricevi una "access key" via email.
-2. Cloudflare → Workers & Pages → `olivee-site` → Settings → **Build** → **Variables and secrets** (sono le variabili
-   usate durante la build) → aggiungi `PUBLIC_WEB3FORMS_KEY` con quella chiave.
-3. Rifai il deploy (Deployments → riesegui l'ultima build), oppure carica una modifica qualsiasi su GitHub.
+Il modulo invia i dati a una piccola funzione del sito (`worker/index.ts`) che manda due email tramite **Brevo**
+(piano gratuito, 300 email al giorno):
 
-Finché la chiave non c'è, il pulsante "Invia" apre il programma di posta del visitatore con il messaggio già scritto.
+1. una notifica a `info.olivee.dev@gmail.com` (rispondendo, scrivi direttamente a chi ha compilato il modulo);
+2. una conferma a chi ha compilato il modulo, nella sua lingua, con logo e colori OLIVEE (`worker/emails.ts`).
+
+Finché Brevo non è configurato, il modulo continua a usare Web3Forms (`PUBLIC_WEB3FORMS_KEY`), senza email di conferma.
+
+### Configurare Brevo (una volta sola)
+
+1. Crea un account gratuito su brevo.com.
+2. **Senders, Domains & Dedicated IPs → Domains → Add a domain** → `olivee.dev`.
+   Brevo mostra alcuni record DNS (codice Brevo, DKIM, DMARC): se offre il collegamento automatico con Cloudflare usalo,
+   altrimenti copiali in Cloudflare → olivee.dev → **DNS → Records**.
+   Attenzione: esiste già un record SPF (`v=spf1 include:_spf.mx.cloudflare.net ~all`) creato da Email Routing.
+   Non crearne un secondo: se Brevo lo chiede, modifica quello esistente aggiungendo `include:spf.brevo.com`.
+3. **Senders → Add a sender**: nome `OLIVEE`, email `info@olivee.dev`.
+4. **SMTP & API → API keys → Generate a new API key**. Copiala.
+5. Cloudflare → Workers & Pages → `olivee-site` → **Settings → Variables and Secrets** (quella in alto, NON quella della Build)
+   → **Add** → tipo **Secret** → nome `BREVO_API_KEY` → incolla la chiave → Deploy.
+
+### Anti-spam con Cloudflare Turnstile (consigliato)
+
+Senza protezione, un programma automatico potrebbe usare il modulo per far arrivare email di conferma a sconosciuti.
+
+1. Cloudflare → **Turnstile → Add widget** → nome `olivee-site`, hostname `olivee.dev`, modalità **Managed**.
+2. Copia la **Site key** in Settings → **Build → Variables and secrets** come `PUBLIC_TURNSTILE_SITEKEY`.
+3. Copia la **Secret key** in Settings → **Variables and Secrets** (runtime) come Secret `TURNSTILE_SECRET`.
+4. Rifai il deploy. Inserisci sempre entrambe le chiavi insieme: con una sola il modulo rifiuta i messaggi.
+
+### Cambiare i testi delle email
+
+Tutti i testi sono in `worker/emails.ts`, nell'oggetto `T` (una sezione per lingua).
 
 ## Statistiche senza cookie (facoltativo)
 

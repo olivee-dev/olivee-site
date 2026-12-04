@@ -1,11 +1,24 @@
-// Cloudflare Workers static-assets config: the site is plain HTML in dist/, no server code.
+// Cloudflare Worker: static site from dist/ + a small function for the contact form (worker/index.ts).
 {
   "name": "olivee-site",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  "vars": {
+    "NOTIFY_TO": "info.olivee.dev@gmail.com",
+    "FROM_EMAIL": "info@olivee.dev",
+    "FROM_NAME": "OLIVEE",
+    "SITE_URL": "https://olivee.dev"
+  },
+  // Secrets (Cloudflare > olivee-site > Settings > Variables and Secrets, type "Secret"):
+  //   BREVO_API_KEY     required, from Brevo > SMTP & API > API keys
+  //   TURNSTILE_SECRET  recommended, from Cloudflare > Turnstile
+  "observability": { "enabled": true },
   "workers_dev": true,
   "preview_urls": true
 }
