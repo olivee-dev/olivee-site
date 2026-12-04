@@ -13,7 +13,6 @@ export const company = {
   address: 'Via Roma 56, 57126 Livorno (LI), Italia',
   vat: 'IT02045420490',
   rea: 'LI-229040',
-  capital: '1.000 €',
   email: 'info@olivee.dev',
   linkedinPersonal: 'https://www.linkedin.com/in/andreabianchi/',
 };
