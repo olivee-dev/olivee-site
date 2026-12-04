@@ -77,14 +77,19 @@ Finché Brevo non è configurato, il modulo continua a usare Web3Forms (`PUBLIC_
 5. Cloudflare → Workers & Pages → `olivee-site` → **Settings → Variables and Secrets** (quella in alto, NON quella della Build)
    → **Add** → tipo **Secret** → nome `BREVO_API_KEY` → incolla la chiave → Deploy.
 
-### Anti-spam con Cloudflare Turnstile (consigliato)
+### Anti-spam con Cloudflare Turnstile
 
-Senza protezione, un programma automatico potrebbe usare il modulo per far arrivare email di conferma a sconosciuti.
+Il widget è già collegato al modulo (sitekey `0x4AAAAAAGfrapsAhECTw4MC`, azione `contact`).
+Il server controlla che il token sia valido, che l'azione sia `contact` e che il dominio sia tra quelli
+in `TURNSTILE_HOSTNAMES` (in `wrangler.jsonc`). Ogni token vale una sola volta: dopo ogni invio il widget si rinnova.
 
-1. Cloudflare → **Turnstile → Add widget** → nome `olivee-site`, hostname `olivee.dev`, modalità **Managed**.
-2. Copia la **Site key** in Settings → **Build → Variables and secrets** come `PUBLIC_TURNSTILE_SITEKEY`.
-3. Copia la **Secret key** in Settings → **Variables and Secrets** (runtime) come Secret `TURNSTILE_SECRET`.
-4. Rifai il deploy. Inserisci sempre entrambe le chiavi insieme: con una sola il modulo rifiuta i messaggi.
+Manca solo la chiave segreta, che non va mai scritta nel codice:
+Cloudflare → Turnstile → il widget → copia la **Secret key** →
+Workers & Pages → `olivee-site` → **Settings → Variables and Secrets** (runtime, non Build) →
+**Add** → tipo **Secret** → nome `TURNSTILE_SECRET` → Deploy.
+
+Finché la chiave segreta non c'è, il controllo viene saltato (il modulo funziona, ma senza protezione).
+Nel widget Turnstile, alla voce Hostnames, devono esserci `olivee.dev` e `www.olivee.dev`.
 
 ### Cambiare i testi delle email
 

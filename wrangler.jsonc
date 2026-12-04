@@ -13,7 +13,8 @@
     "NOTIFY_TO": "info.olivee.dev@gmail.com",
     "FROM_EMAIL": "info@olivee.dev",
     "FROM_NAME": "OLIVEE",
-    "SITE_URL": "https://olivee.dev"
+    "SITE_URL": "https://olivee.dev",
+    "TURNSTILE_HOSTNAMES": "olivee.dev,www.olivee.dev,olivee-site.amministrazione-olivee.workers.dev"
   },
   // Secrets (Cloudflare > olivee-site > Settings > Variables and Secrets, type "Secret"):
   //   BREVO_API_KEY     required, from Brevo > SMTP & API > API keys

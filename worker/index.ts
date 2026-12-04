@@ -10,6 +10,7 @@ interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   BREVO_API_KEY: string;
   TURNSTILE_SECRET?: string;
+  TURNSTILE_HOSTNAMES: string;
   NOTIFY_TO: string;
   FROM_EMAIL: string;
   FROM_NAME: string;
@@ -23,15 +24,32 @@ function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 }
 
+const TURNSTILE_ACTION = 'contact';
+
 async function verifyTurnstile(env: Env, token: string, ip: string | null): Promise<boolean> {
-  if (!env.TURNSTILE_SECRET) return true; // not configured yet
-  const form = new FormData();
-  form.append('secret', env.TURNSTILE_SECRET);
-  form.append('response', token);
-  if (ip) form.append('remoteip', ip);
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
-  const out = (await res.json()) as { success?: boolean };
-  return out.success === true;
+  if (!env.TURNSTILE_SECRET) {
+    console.warn('TURNSTILE_SECRET not set: skipping anti-spam check');
+    return true;
+  }
+  const hostnames = new Set(env.TURNSTILE_HOSTNAMES.split(',').map((h) => h.trim()).filter(Boolean));
+  if (!token || token.length > 2048 || hostnames.size === 0) return false;
+  try {
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+    if (ip) body.set('remoteip', ip);
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body,
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return false;
+    const out = (await res.json()) as { success?: boolean; action?: string; hostname?: string; 'error-codes'?: string[] };
+    if (out['error-codes']?.includes('invalid-input-secret')) console.error('Turnstile: TURNSTILE_SECRET is wrong');
+    return out.success === true && out.action === TURNSTILE_ACTION && !!out.hostname && hostnames.has(out.hostname);
+  } catch (e) {
+    console.error('Turnstile verify failed', e);
+    return false;
+  }
 }
 
 async function sendBrevo(env: Env, mail: { to: { email: string; name?: string }; replyTo?: { email: string; name?: string }; subject: string; html: string; text: string }) {
@@ -75,7 +93,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
     return json({ success: false, error: 'invalid' }, 422);
   }
 
-  const ok = await verifyTurnstile(env, get('cf-turnstile-response', 2048), request.headers.get('cf-connecting-ip'));
+  const ok = await verifyTurnstile(env, String(data.get('cf-turnstile-response') ?? ''), request.headers.get('cf-connecting-ip'));
   if (!ok) return json({ success: false, error: 'captcha' }, 403);
 
   if (!env.BREVO_API_KEY) return json({ success: false, error: 'not_configured' }, 503);

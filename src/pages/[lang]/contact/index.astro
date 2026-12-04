@@ -6,8 +6,8 @@ const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const c = t.contact;
 // The form posts to /api/contact (worker/index.ts), which emails OLIVEE and sends the visitor a confirmation.
-// Anti-spam: set PUBLIC_TURNSTILE_SITEKEY as a build variable to show the Cloudflare Turnstile check.
-const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
+// Anti-spam: Cloudflare Turnstile. The sitekey is public; the secret lives only in the Worker (TURNSTILE_SECRET).
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '0x4AAAAAAGfrapsAhECTw4MC';
 // Until Brevo is configured, messages still go through Web3Forms (no confirmation email to the visitor).
 const w3fKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const field = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:border-olive-600 focus:outline-none focus:ring-2 focus:ring-olive-200';
@@ -31,14 +31,23 @@ const field = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:bo
         </select>
       </label>
       <label class="text-sm font-medium">{c.message}<textarea required name="message" rows="6" class={field}></textarea></label>
-      {sitekey && <div class="cf-turnstile" data-sitekey={sitekey} data-language={lang}></div>}
+      <div id="turnstile" data-sitekey={sitekey} data-action="contact" data-language={lang}></div>
       <p class="text-xs text-stone-500">{c.privacy} <a class="underline" href={href(lang, 'privacy')}>{t.footer.privacy.toLowerCase()}</a>.</p>
       <button type="submit" class="btn-primary self-start" data-sending={c.sending}>{c.send}</button>
       <p id="result" class="text-sm" role="status" aria-live="polite" data-ok={c.ok} data-ko={c.ko}></p>
     </form>
     <p class="mt-8 text-sm text-stone-600">{c.direct} <a class="text-olive-700 underline" href={'mailto:' + company.email}>{company.email}</a></p>
   </section>
-  {sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline>
+    // Explicit render so the page can reset the single-use token after each submission.
+    window.onTurnstileLoad = function () {
+      var el = document.getElementById('turnstile');
+      window.olvTurnstileId = window.turnstile.render(el, {
+        sitekey: el.dataset.sitekey, action: el.dataset.action, language: el.dataset.language,
+      });
+    };
+  </script>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
   <script>
     const form = document.getElementById('contact') as HTMLFormElement;
     const result = document.getElementById('result') as HTMLElement;
@@ -75,12 +84,16 @@ const field = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:bo
           return;
         }
         if (!json.success) throw new Error();
-        (window as any).turnstile?.reset();
         form.reset();
         result.className = 'text-sm text-olive-700'; result.textContent = result.dataset.ok!;
       } catch {
         result.className = 'text-sm text-red-700'; result.textContent = result.dataset.ko + ' ' + email;
-      } finally { btn.disabled = false; btn.textContent = label; }
+      } finally {
+        // Tokens are single-use: get a fresh one before any new submission.
+        const w = window as any;
+        if (w.turnstile && w.olvTurnstileId !== undefined) w.turnstile.reset(w.olvTurnstileId);
+        btn.disabled = false; btn.textContent = label;
+      }
     });
   </script>
 </Base>
