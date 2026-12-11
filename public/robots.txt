@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /report/
 Sitemap: https://olivee.dev/sitemap-index.xml
