@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import FormScript from '../../../components/FormScript.astro';
+import SpeedTest from '../../../components/SpeedTest.astro';
 import { ui, langs, href, company, type Lang } from '../../../i18n/ui';
 import { seo, caseStudy } from '../../../i18n/seo';
 export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
@@ -29,6 +30,10 @@ const ring = (v: number) => `background:conic-gradient(#a9b85a ${v * 3.6}deg,#4c
       <p class="mt-4 max-w-2xl text-lg text-stone-600">{s.intro}</p>
       <a href={contact} class="btn-primary mt-8">{s.cta}</a>
     </div>
+  </section>
+
+  <section class="container-x -mt-6 relative">
+    <SpeedTest lang={lang} />
   </section>
 
   <section class="container-x mt-14">

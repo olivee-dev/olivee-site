@@ -15,6 +15,7 @@ type Seo = {
   };
   faqTitle: string; faq: { q: string; a: string }[];
   note: string;
+  test: { title: string; intro: string; placeholder: string; button: string; running: string; problemsTitle: string; noProblems: string; ctaTitle: string; cta: string; invalid: string; busy: string; failed: string; source: string };
 };
 
 export const caseStudy = { scores: [100, 97, 100, 100], fcp: '0.3 s', lcp: '0.5 s' };
@@ -74,6 +75,7 @@ export const seo: Record<Lang, Seo> = {
       { q: 'Do you work on sites built by others?', a: 'Yes. We work on WordPress, WooCommerce, Laravel and most other platforms, without rebuilding the site unless it is really needed.' },
     ],
     note: 'Results depend on where your site starts and on how strong your competitors are. That is why we always start from the analysis: you know what is realistic before you spend anything.',
+    test: { title: 'How fast is your website? Free test', intro: 'Enter your address: in about 30 seconds you see your Google Lighthouse scores on mobile and the main problems.', placeholder: 'www.yoursite.com', button: 'Test my site', running: 'Testing your site… it can take up to a minute.', problemsTitle: 'Main problems found', noProblems: 'No big problems found: well done. A full analysis can still show where you can climb.', ctaTitle: 'Want to fix them and climb on Google?', cta: 'Get the full analysis for free', invalid: 'Please enter a valid website address.', busy: 'Too many tests right now. Please try again in a few minutes.', failed: 'We could not test this site. Check the address or try again later.', source: 'Data from Google PageSpeed Insights, mobile test.' },
   },
   it: {
     kicker: 'SEO · AEO · GEO · Performance',
@@ -129,6 +131,7 @@ export const seo: Record<Lang, Seo> = {
       { q: 'Lavorate anche su siti fatti da altri?', a: 'Sì. Lavoriamo su WordPress, WooCommerce, Laravel e sulla maggior parte delle altre piattaforme, senza rifare il sito se non è davvero necessario.' },
     ],
     note: 'I risultati dipendono dal punto di partenza del sito e dalla forza dei concorrenti. Per questo partiamo sempre dall’analisi: sai cosa è realistico prima di spendere qualcosa.',
+    test: { title: 'Quanto è veloce il tuo sito? Test gratuito', intro: 'Inserisci l’indirizzo: in circa 30 secondi vedi i punteggi di Google Lighthouse da smartphone e i problemi principali.', placeholder: 'www.iltuosito.it', button: 'Testa il mio sito', running: 'Sto testando il sito… può servire fino a un minuto.', problemsTitle: 'Problemi principali trovati', noProblems: 'Nessun problema grave: ottimo lavoro. Un’analisi completa può comunque mostrare dove puoi salire.', ctaTitle: 'Vuoi risolverli e salire su Google?', cta: 'Ricevi gratis l’analisi completa', invalid: 'Inserisci un indirizzo web valido.', busy: 'Troppi test in questo momento. Riprova tra qualche minuto.', failed: 'Non siamo riusciti a testare questo sito. Controlla l’indirizzo o riprova più tardi.', source: 'Dati di Google PageSpeed Insights, test da smartphone.' },
   },
   es: {
     kicker: 'SEO · AEO · GEO · Rendimiento',
@@ -184,5 +187,6 @@ export const seo: Record<Lang, Seo> = {
       { q: '¿Trabajáis también en sitios hechos por otros?', a: 'Sí. Trabajamos con WordPress, WooCommerce, Laravel y la mayoría de las demás plataformas, sin rehacer el sitio salvo que sea realmente necesario.' },
     ],
     note: 'Los resultados dependen del punto de partida del sitio y de la fuerza de la competencia. Por eso siempre empezamos por el análisis: sabes qué es realista antes de gastar nada.',
+    test: { title: '¿Qué tan rápido es tu sitio? Prueba gratuita', intro: 'Escribe la dirección: en unos 30 segundos ves las puntuaciones de Google Lighthouse en el móvil y los principales problemas.', placeholder: 'www.tusitio.com', button: 'Probar mi sitio', running: 'Probando tu sitio… puede tardar hasta un minuto.', problemsTitle: 'Principales problemas encontrados', noProblems: 'No hay problemas graves: buen trabajo. Un análisis completo puede mostrar dónde puedes subir.', ctaTitle: '¿Quieres resolverlos y subir en Google?', cta: 'Recibe gratis el análisis completo', invalid: 'Escribe una dirección web válida.', busy: 'Demasiadas pruebas en este momento. Inténtalo de nuevo en unos minutos.', failed: 'No pudimos probar este sitio. Revisa la dirección o inténtalo más tarde.', source: 'Datos de Google PageSpeed Insights, prueba en móvil.' },
   },
 };

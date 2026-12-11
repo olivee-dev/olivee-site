@@ -11,6 +11,7 @@ interface Env {
   BREVO_API_KEY: string;
   TURNSTILE_SECRET?: string;
   TURNSTILE_HOSTNAMES?: string;
+  PAGESPEED_API_KEY?: string;
   NOTIFY_TO: string;
   FROM_EMAIL: string;
   FROM_NAME: string;
@@ -136,9 +137,95 @@ async function handleContactInner(request: Request, env: Env): Promise<Response>
   return json({ success: true });
 }
 
+
+// Free speed test: GET /api/speed?url=...&lang=it runs Google PageSpeed Insights (mobile) and returns a short summary.
+// Results are cached for 6 hours per URL+language so repeated tests do not spend the API quota.
+type Audit = { title?: string; score?: number | null; scoreDisplayMode?: string; displayValue?: string; metricSavings?: Record<string, number> };
+type Category = { score: number | null; auditRefs: { id: string; group?: string }[] };
+
+function normaliseUrl(raw: string): URL | null {
+  let v = raw.trim();
+  if (!v || v.length > 300) return null;
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  try {
+    const u = new URL(v);
+    const h = u.hostname.toLowerCase();
+    // Public sites only: no IPs, no localhost, no single-label hosts.
+    if (!['http:', 'https:'].includes(u.protocol) || !h.includes('.') || /^[\d.]+$/.test(h) || h.includes(':') || h.endsWith('.local') || h === 'localhost') return null;
+    u.hash = '';
+    return u;
+  } catch {
+    return null;
+  }
+}
+
+async function handleSpeed(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
+  const params = new URL(request.url).searchParams;
+  const target = normaliseUrl(params.get('url') ?? '');
+  const lang = LANGS.includes(params.get('lang') as Lang) ? (params.get('lang') as Lang) : 'en';
+  if (!target) return json({ success: false, error: 'invalid_url' }, 422);
+
+  const cacheKey = new Request(`https://speed-cache.olivee.dev/${lang}/${encodeURIComponent(target.href)}`);
+  const cache = (caches as unknown as { default: Cache }).default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+
+  const api = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
+  api.searchParams.set('url', target.href);
+  api.searchParams.set('strategy', 'mobile');
+  api.searchParams.set('locale', lang);
+  for (const c of ['performance', 'accessibility', 'best-practices', 'seo']) api.searchParams.append('category', c);
+  if (env.PAGESPEED_API_KEY) api.searchParams.set('key', env.PAGESPEED_API_KEY);
+
+  let data: { lighthouseResult?: { categories: Record<string, Category>; audits: Record<string, Audit>; finalDisplayedUrl?: string }; error?: { message?: string; code?: number } };
+  try {
+    const res = await fetch(api, { signal: AbortSignal.timeout(60_000) });
+    data = await res.json();
+    if (!res.ok || !data.lighthouseResult) {
+      console.error('PageSpeed error', res.status, data.error?.message);
+      const quota = res.status === 429 || /quota/i.test(data.error?.message ?? '');
+      return json({ success: false, error: quota ? 'busy' : 'unreachable' }, 502);
+    }
+  } catch (e) {
+    console.error('PageSpeed failed', e);
+    return json({ success: false, error: 'timeout' }, 504);
+  }
+
+  const lr = data.lighthouseResult;
+  const cat = (id: string) => Math.round((lr.categories[id]?.score ?? 0) * 100);
+  const metric = (id: string) => lr.audits[id]?.displayValue ?? '';
+  // Problems: failing audits of the performance and SEO categories (metrics excluded), biggest impact first.
+  const problems: { title: string; weight: number }[] = [];
+  for (const c of ['performance', 'seo']) {
+    for (const ref of lr.categories[c]?.auditRefs ?? []) {
+      if (ref.group === 'metrics') continue;
+      const a = lr.audits[ref.id];
+      if (!a?.title || a.score === null || a.score === undefined || a.score >= 0.9) continue;
+      if (a.scoreDisplayMode && ['notApplicable', 'informative', 'manual'].includes(a.scoreDisplayMode)) continue;
+      const savings = Object.values(a.metricSavings ?? {}).reduce((n, v) => n + (v || 0), 0);
+      problems.push({ title: a.title.replace(/`/g, ''), weight: (1 - a.score) * 1000 + savings + (c === 'seo' ? 500 : 0) });
+    }
+  }
+  problems.sort((x, y) => y.weight - x.weight);
+  const body = {
+    success: true,
+    url: lr.finalDisplayedUrl || target.href,
+    scores: { performance: cat('performance'), accessibility: cat('accessibility'), bestPractices: cat('best-practices'), seo: cat('seo') },
+    metrics: { fcp: metric('first-contentful-paint'), lcp: metric('largest-contentful-paint'), tbt: metric('total-blocking-time'), cls: metric('cumulative-layout-shift') },
+    problems: [...new Set(problems.map((p) => p.title))].slice(0, 5),
+  };
+  const out = new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=21600' } });
+  ctx.waitUntil(cache.put(cacheKey, out.clone()));
+  return out;
+}
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/api/speed') {
+      if (request.method !== 'GET') return json({ success: false, error: 'method' }, 405);
+      return handleSpeed(request, env, ctx);
+    }
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return json({ success: false, error: 'method' }, 405);
       return handleContact(request, env);

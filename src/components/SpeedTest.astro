@@ -1,0 +1,99 @@
+---
+// Free speed test widget: calls /api/speed (worker) and shows Lighthouse scores + main problems, then pushes to the SEO analysis form.
+import { href, type Lang } from '../i18n/ui';
+import { seo } from '../i18n/seo';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = seo[lang];
+const t = s.test;
+const formUrl = href(lang, 'seo');
+---
+<div class="speedtest rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8" data-lang={lang} data-form={formUrl}
+  data-invalid={t.invalid} data-busy={t.busy} data-failed={t.failed} data-running={t.running} data-none={t.noProblems}>
+  <h2 class="text-2xl font-bold text-stone-900">{t.title}</h2>
+  <p class="mt-2 text-stone-600">{t.intro}</p>
+  <form class="st-form mt-5 flex flex-col gap-3 sm:flex-row">
+    <label class="sr-only" for={'st-url-' + lang}>{t.placeholder}</label>
+    <input id={'st-url-' + lang} name="url" required inputmode="url" autocomplete="url" placeholder={t.placeholder}
+      class="w-full flex-1 rounded-lg border border-stone-300 px-4 py-3 focus:border-olive-600 focus:outline-none focus:ring-2 focus:ring-olive-200" />
+    <button type="submit" class="btn-primary">{t.button}</button>
+  </form>
+  <p class="st-status mt-4 text-sm text-stone-600" role="status" aria-live="polite"></p>
+  <div class="st-result mt-6 hidden">
+    <div class="grid grid-cols-2 gap-5 sm:grid-cols-4">
+      {s.scoreLabels.map((label, i) => (
+        <div class="flex flex-col items-center text-center">
+          <div class="st-ring flex h-20 w-20 items-center justify-center rounded-full p-1.5" data-i={i}>
+            <div class="st-val flex h-full w-full items-center justify-center rounded-full bg-white text-2xl font-bold text-stone-900">–</div>
+          </div>
+          <p class="mt-2 text-xs text-stone-600">{label}</p>
+        </div>
+      ))}
+    </div>
+    <p class="st-metrics mt-5 text-center text-sm font-semibold text-stone-700"></p>
+    <h3 class="mt-6 font-semibold text-stone-900">{t.problemsTitle}</h3>
+    <ul class="st-problems mt-3 flex flex-col gap-2 text-sm"></ul>
+    <div class="mt-6 rounded-xl bg-olive-50 p-5">
+      <p class="font-semibold text-olive-900">{t.ctaTitle}</p>
+      <a href={formUrl + '#analisi'} class="st-cta btn-primary mt-3">{t.cta}</a>
+    </div>
+    <p class="mt-4 text-xs text-stone-500">{t.source}</p>
+  </div>
+</div>
+<script>
+  const colour = (v: number) => (v >= 90 ? '#16a34a' : v >= 50 ? '#d97706' : '#dc2626');
+  document.querySelectorAll<HTMLElement>('.speedtest').forEach((box) => {
+    const form = box.querySelector('.st-form') as HTMLFormElement;
+    const status = box.querySelector('.st-status') as HTMLElement;
+    const result = box.querySelector('.st-result') as HTMLElement;
+    const btn = form.querySelector('button')!;
+    const cta = box.querySelector('.st-cta') as HTMLAnchorElement;
+    let tested = '';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = String(new FormData(form).get('url') ?? '').trim();
+      if (!/^(https?:\/\/)?[^\s/]+\.[^\s]{2,}/i.test(url)) { status.className = 'st-status mt-4 text-sm text-red-700'; status.textContent = box.dataset.invalid!; return; }
+      btn.disabled = true; result.classList.add('hidden');
+      status.className = 'st-status mt-4 text-sm text-stone-600'; status.textContent = box.dataset.running!;
+      try {
+        const res = await fetch('/api/speed?lang=' + box.dataset.lang + '&url=' + encodeURIComponent(url));
+        const d = await res.json().catch(() => ({}));
+        if (!d.success) throw new Error(d.error || 'failed');
+        tested = url;
+        const vals = [d.scores.performance, d.scores.accessibility, d.scores.bestPractices, d.scores.seo];
+        box.querySelectorAll<HTMLElement>('.st-ring').forEach((ring) => {
+          const v = vals[Number(ring.dataset.i)];
+          ring.style.background = `conic-gradient(${colour(v)} ${v * 3.6}deg, #e7e5e4 0)`;
+          (ring.querySelector('.st-val') as HTMLElement).textContent = String(v);
+          (ring.querySelector('.st-val') as HTMLElement).style.color = colour(v);
+        });
+        (box.querySelector('.st-metrics') as HTMLElement).textContent = `First Contentful Paint ${d.metrics.fcp} · Largest Contentful Paint ${d.metrics.lcp} · Total Blocking Time ${d.metrics.tbt}`;
+        const list = box.querySelector('.st-problems') as HTMLElement;
+        list.replaceChildren();
+        const items: string[] = d.problems.length ? d.problems : [box.dataset.none!];
+        for (const p of items) {
+          const li = document.createElement('li'); li.className = 'flex gap-2';
+          const mark = document.createElement('span'); mark.textContent = d.problems.length ? '✕' : '✓'; mark.className = d.problems.length ? 'text-red-600' : 'text-olive-600';
+          const txt = document.createElement('span'); txt.textContent = p;
+          li.append(mark, txt); list.append(li);
+        }
+        status.textContent = '';
+        result.classList.remove('hidden');
+      } catch (err) {
+        const code = err instanceof Error ? err.message : '';
+        status.className = 'st-status mt-4 text-sm text-red-700';
+        status.textContent = code === 'invalid_url' ? box.dataset.invalid! : code === 'busy' ? box.dataset.busy! : box.dataset.failed!;
+      } finally { btn.disabled = false; }
+    });
+    // CTA: prefill the SEO analysis form with the tested site (same page) or carry it over (other pages).
+    cta.addEventListener('click', (e) => {
+      const field = document.querySelector<HTMLInputElement>('#analisi input[name="site_url"]');
+      if (field) { e.preventDefault(); field.value = tested; document.getElementById('analisi')!.scrollIntoView({ behavior: 'smooth' }); field.form?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true }); }
+      else cta.href = box.dataset.form + '?site=' + encodeURIComponent(tested) + '#analisi';
+    });
+  });
+  // Arriving from another page with ?site=...: prefill the analysis form.
+  const site = new URLSearchParams(location.search).get('site');
+  const target = document.querySelector<HTMLInputElement>('#analisi input[name="site_url"]');
+  if (site && target) target.value = site;
+</script>
