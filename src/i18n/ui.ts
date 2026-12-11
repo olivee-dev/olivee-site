@@ -100,7 +100,7 @@ export const ui: Record<Lang, Dict> = {
     projectsIntro: 'Some of the work done by our founder for clients and partners.',
     projects: [
       { title: 'Trading card marketplace', tag: 'Laravel 12 · Vue.js · Stripe Connect', text: 'Multi-vendor e-commerce with seller onboarding and verification, payments and commissions through Stripe Connect, and shipping via Shippo.' },
-      { title: 'Lead-generation site for a house clearance company', tag: 'SEO · AEO · Lighthouse 100', text: 'Technical SEO, structured data and speed work: 100 in Performance, SEO and Best Practices, with the page visible in 0.5 seconds.' },
+      { title: 'Performance optimisation for a local services company', tag: 'Performance · SEO · Lighthouse 100', text: 'Speed and technical SEO work: 100 in Performance, SEO and Best Practices, with the page visible in 0.5 seconds.' },
       { title: 'pagacomodo.it for Enel X and Mooney', tag: 'Laravel · WordPress', text: 'Full development of the online payment portal, from back-end to front-end.' },
       { title: 'Gutenberg plugins for Campari / Aperol', tag: 'WordPress · Block themes', text: 'Custom blocks with animations and responsive layouts for brand websites.' },
       { title: 'Telecom back-end services', tag: 'PHP · MySQL', text: 'Back-end development, performance tuning and custom features for a major Italian telecom operator.' },
@@ -130,7 +130,7 @@ export const ui: Record<Lang, Dict> = {
       updated: 'Last updated: December 2026',
       sections: [
         { h: 'Data controller', p: 'OLIVEE SRLS, Via Roma 56, 57126 Livorno, Italy, VAT IT02045420490. Contact: info@olivee.dev.' },
-        { h: 'What data we collect', p: 'Only the data you send us through the contact form or by email: name, email address, company and the content of your message. This website uses no profiling cookies and no advertising trackers. Visit statistics, if active, are collected in aggregate form without cookies.' },
+        { h: 'What data we collect', p: 'Only the data you send us through the contact form or by email: name, email address, company, website and competitors you indicate, and the content of your message. This website uses no profiling cookies and no advertising trackers. Visit statistics, if active, are collected in aggregate form without cookies.' },
         { h: 'Why we use it', p: 'To answer your request and, if you become a client, to manage the contract (legal basis: pre-contractual and contractual measures, art. 6.1.b GDPR).' },
         { h: 'Who processes it', p: 'The form is delivered by an email forwarding service acting as data processor. The site is hosted on Cloudflare, which also runs the Turnstile anti-spam check on the contact form. Data is not sold or shared for marketing.' },
         { h: 'How long we keep it', p: 'Requests that do not lead to a contract are deleted within 24 months. Contract data is kept for the period required by tax law.' },
@@ -199,7 +199,7 @@ export const ui: Record<Lang, Dict> = {
     projectsIntro: 'Alcuni lavori realizzati dal nostro fondatore per clienti e partner.',
     projects: [
       { title: 'Marketplace di carte da gioco', tag: 'Laravel 12 · Vue.js · Stripe Connect', text: 'E-commerce multi-venditore con registrazione e verifica dei venditori, pagamenti e commissioni con Stripe Connect e spedizioni con Shippo.' },
-      { title: 'Sito per un’azienda di sgomberi', tag: 'SEO · AEO · Lighthouse 100', text: 'SEO tecnica, dati strutturati e ottimizzazione della velocità: 100 in Performance, SEO e Best practice, con la pagina visibile in 0,5 secondi.' },
+      { title: 'Ottimizzazione delle prestazioni per un’azienda di servizi locali', tag: 'Performance · SEO · Lighthouse 100', text: 'Interventi su velocità e SEO tecnica: 100 in Performance, SEO e Best practice, con la pagina visibile in 0,5 secondi.' },
       { title: 'pagacomodo.it per Enel X e Mooney', tag: 'Laravel · WordPress', text: 'Sviluppo completo del portale di pagamenti online, dal back-end al front-end.' },
       { title: 'Plugin Gutenberg per Campari / Aperol', tag: 'WordPress · Temi a blocchi', text: 'Blocchi personalizzati con animazioni e layout responsive per siti di marca.' },
       { title: 'Servizi back-end per le telecomunicazioni', tag: 'PHP · MySQL', text: 'Sviluppo back-end, ottimizzazione delle prestazioni e funzioni su misura per un grande operatore telefonico italiano.' },
@@ -229,7 +229,7 @@ export const ui: Record<Lang, Dict> = {
       updated: 'Ultimo aggiornamento: dicembre 2026',
       sections: [
         { h: 'Titolare del trattamento', p: 'OLIVEE SRLS, Via Roma 56, 57126 Livorno, P.IVA 02045420490. Contatto: info@olivee.dev.' },
-        { h: 'Quali dati raccogliamo', p: 'Solo i dati che ci inviate con il modulo contatti o via email: nome, indirizzo email, azienda e testo del messaggio. Il sito non usa cookie di profilazione né sistemi pubblicitari. Le eventuali statistiche di visita sono raccolte in forma aggregata e senza cookie.' },
+        { h: 'Quali dati raccogliamo', p: 'Solo i dati che ci inviate con il modulo contatti o via email: nome, indirizzo email, azienda, sito web e concorrenti che indicate, e testo del messaggio. Il sito non usa cookie di profilazione né sistemi pubblicitari. Le eventuali statistiche di visita sono raccolte in forma aggregata e senza cookie.' },
         { h: 'Perché li usiamo', p: 'Per rispondere alla vostra richiesta e, se diventate clienti, per gestire il contratto (base giuridica: misure precontrattuali e contrattuali, art. 6.1.b GDPR).' },
         { h: 'Chi li tratta', p: 'Il modulo è recapitato da un servizio di inoltro email che agisce come responsabile del trattamento. Il sito è ospitato su Cloudflare, che gestisce anche il controllo anti-spam Turnstile del modulo contatti. I dati non vengono venduti né usati per marketing.' },
         { h: 'Per quanto tempo', p: 'Le richieste che non portano a un contratto sono cancellate entro 24 mesi. I dati contrattuali sono conservati per il tempo previsto dalle norme fiscali.' },
@@ -298,7 +298,7 @@ export const ui: Record<Lang, Dict> = {
     projectsIntro: 'Algunos trabajos realizados por nuestro fundador para clientes y socios.',
     projects: [
       { title: 'Marketplace de cartas coleccionables', tag: 'Laravel 12 · Vue.js · Stripe Connect', text: 'E-commerce multivendedor con alta y verificación de vendedores, pagos y comisiones con Stripe Connect y envíos con Shippo.' },
-      { title: 'Sitio para una empresa de vaciado de viviendas', tag: 'SEO · AEO · Lighthouse 100', text: 'SEO técnico, datos estructurados y optimización de velocidad: 100 en Rendimiento, SEO y Buenas prácticas, con la página visible en 0,5 segundos.' },
+      { title: 'Optimización del rendimiento para una empresa de servicios locales', tag: 'Rendimiento · SEO · Lighthouse 100', text: 'Trabajo de velocidad y SEO técnico: 100 en Rendimiento, SEO y Buenas prácticas, con la página visible en 0,5 segundos.' },
       { title: 'pagacomodo.it para Enel X y Mooney', tag: 'Laravel · WordPress', text: 'Desarrollo completo del portal de pagos online, del back-end al front-end.' },
       { title: 'Plugins Gutenberg para Campari / Aperol', tag: 'WordPress · Temas de bloques', text: 'Bloques personalizados con animaciones y diseño adaptable para sitios de marca.' },
       { title: 'Servicios back-end para telecomunicaciones', tag: 'PHP · MySQL', text: 'Desarrollo back-end, optimización de rendimiento y funciones a medida para un gran operador italiano.' },
@@ -328,7 +328,7 @@ export const ui: Record<Lang, Dict> = {
       updated: 'Última actualización: diciembre de 2026',
       sections: [
         { h: 'Responsable del tratamiento', p: 'OLIVEE SRLS, Via Roma 56, 57126 Livorno, Italia, NIF-IVA IT02045420490. Contacto: info@olivee.dev.' },
-        { h: 'Qué datos recogemos', p: 'Solo los datos que nos envía con el formulario o por email: nombre, email, empresa y el texto del mensaje. Este sitio no usa cookies de perfilado ni rastreadores publicitarios. Las estadísticas de visitas, si están activas, son agregadas y sin cookies.' },
+        { h: 'Qué datos recogemos', p: 'Solo los datos que nos envía con el formulario o por email: nombre, email, empresa, sitio web y competidores que indique, y el texto del mensaje. Este sitio no usa cookies de perfilado ni rastreadores publicitarios. Las estadísticas de visitas, si están activas, son agregadas y sin cookies.' },
         { h: 'Para qué los usamos', p: 'Para responder a su solicitud y, si se convierte en cliente, para gestionar el contrato (base jurídica: medidas precontractuales y contractuales, art. 6.1.b RGPD).' },
         { h: 'Quién los trata', p: 'El formulario lo entrega un servicio de reenvío de email que actúa como encargado del tratamiento. El sitio está alojado en Cloudflare, que también gestiona el control antispam Turnstile del formulario. Los datos no se venden ni se usan para marketing.' },
         { h: 'Cuánto tiempo', p: 'Las solicitudes que no terminan en contrato se borran en un plazo de 24 meses. Los datos contractuales se conservan el tiempo exigido por la ley fiscal.' },

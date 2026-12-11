@@ -105,6 +105,8 @@ async function handleContactInner(request: Request, env: Env): Promise<Response>
     company: get('company', 160),
     service: get('service', 120),
     message: get('message', 5000),
+    siteUrl: get('site_url', 300),
+    competitors: get('competitors', 1000),
   };
   if (!sub.name || !EMAIL_RE.test(sub.email) || sub.message.length < 2) {
     return json({ success: false, error: 'invalid' }, 422);

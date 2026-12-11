@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import FormScript from '../../../components/FormScript.astro';
 import { ui, langs, href, company, type Lang } from '../../../i18n/ui';
 export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
@@ -38,64 +39,5 @@ const field = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:bo
     </form>
     <p class="mt-8 text-sm text-stone-600">{c.direct} <a class="text-olive-700 underline" href={'mailto:' + company.email}>{company.email}</a></p>
   </section>
-  <script is:inline>
-    // Explicit render so the page can reset the single-use token after each submission.
-    window.onTurnstileLoad = function () {
-      var el = document.getElementById('turnstile');
-      window.olvTurnstileId = window.turnstile.render(el, {
-        sitekey: el.dataset.sitekey, action: el.dataset.action, language: el.dataset.language,
-      });
-    };
-  </script>
-  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
-  <script>
-    const form = document.getElementById('contact') as HTMLFormElement;
-    const result = document.getElementById('result') as HTMLElement;
-    const select = document.getElementById('service') as HTMLSelectElement;
-    const pre = new URLSearchParams(location.search).get('service');
-    const match = [...select.options].find((o) => o.dataset.id === pre);
-    if (match) select.value = match.value;
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const email = form.dataset.email!;
-      const fallback = () => {
-        // If the server is unreachable, open the visitor's email app with the message ready.
-        const body = ['name', 'email', 'company', 'service', 'message'].map((k) => k + ': ' + (data.get(k) ?? '')).join('\n');
-        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('OLIVEE website') + '&body=' + encodeURIComponent(body);
-      };
-      const btn = form.querySelector('button')!;
-      const label = btn.textContent;
-      btn.disabled = true; btn.textContent = btn.dataset.sending!;
-      try {
-        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-        const json = await res.json().catch(() => ({}));
-        if (res.status === 503) {
-          // Email service not configured yet: use Web3Forms if available, otherwise the visitor's email app.
-          if (!form.dataset.w3f) { fallback(); return; }
-          const w = new FormData(form);
-          w.append('access_key', form.dataset.w3f);
-          w.append('subject', 'OLIVEE website · ' + String(w.get('lang')).toUpperCase());
-          const r2 = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: w });
-          const j2 = await r2.json();
-          if (!j2.success) throw new Error('web3forms');
-          form.reset();
-          result.className = 'text-sm text-olive-700'; result.textContent = result.dataset.ok!;
-          return;
-        }
-        if (!json.success) throw new Error(json.error || 'http_' + res.status);
-        form.reset();
-        result.className = 'text-sm text-olive-700'; result.textContent = result.dataset.ok!;
-      } catch (err) {
-        // Show a short code so problems can be diagnosed (e.g. captcha, send_failed, web3forms).
-        const code = err instanceof Error && err.message ? ' (' + err.message + ')' : '';
-        result.className = 'text-sm text-red-700'; result.textContent = result.dataset.ko + ' ' + email + code;
-      } finally {
-        // Tokens are single-use: get a fresh one before any new submission.
-        const w = window as any;
-        if (w.turnstile && w.olvTurnstileId !== undefined) w.turnstile.reset(w.olvTurnstileId);
-        btn.disabled = false; btn.textContent = label;
-      }
-    });
-  </script>
+  <FormScript />
 </Base>

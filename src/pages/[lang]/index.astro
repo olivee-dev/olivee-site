@@ -24,7 +24,7 @@ const t = ui[lang];
     <p class="mt-2 text-stone-600">{t.servicesIntro}</p>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {t.services.map((s) => (
-        <a href={href(lang, 'services') + '#' + s.id} class="group rounded-xl border border-stone-200 p-6 transition hover:border-olive-500 hover:shadow-sm">
+        <a href={s.id === 'seo' ? href(lang, 'seo') : href(lang, 'services') + '#' + s.id} class="group rounded-xl border border-stone-200 p-6 transition hover:border-olive-500 hover:shadow-sm">
           <h3 class="font-semibold text-stone-900 group-hover:text-olive-700">{s.title}</h3>
           <p class="mt-2 text-sm text-stone-600">{s.text}</p>
           <span class="mt-4 inline-block text-sm font-medium text-olive-700">{t.learnMore} →</span>

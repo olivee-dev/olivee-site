@@ -1,12 +1,18 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import CtaBand from '../../../components/CtaBand.astro';
+import FormScript from '../../../components/FormScript.astro';
 import { ui, langs, href, company, type Lang } from '../../../i18n/ui';
 import { seo, caseStudy } from '../../../i18n/seo';
 export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const s = seo[lang];
-const contact = href(lang, 'contact') + '?service=seo';
+const contact = '#analisi';
+const t = ui[lang];
+const c = t.contact;
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '0x4AAAAAAGfrapsAhECTw4MC';
+const w3fKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const field = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus:border-olive-600 focus:outline-none focus:ring-2 focus:ring-olive-200';
+const f = s.form;
 // FAQPage + Service structured data: the page practises the AEO it sells.
 const jsonLd = JSON.stringify([
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -23,6 +29,20 @@ const ring = (v: number) => `background:conic-gradient(#a9b85a ${v * 3.6}deg,#4c
       <p class="mt-4 max-w-2xl text-lg text-stone-600">{s.intro}</p>
       <a href={contact} class="btn-primary mt-8">{s.cta}</a>
     </div>
+  </section>
+
+  <section class="container-x mt-14">
+    <h2 class="text-2xl font-bold text-stone-900">{s.organicTitle}</h2>
+    <p class="mt-2 max-w-3xl text-stone-600">{s.organicIntro}</p>
+    <div class="mt-6 grid gap-5 md:grid-cols-3">
+      {s.organic.map((o) => (
+        <div class="rounded-xl bg-olive-50 p-6">
+          <h3 class="text-lg font-bold text-olive-900">{o.t}</h3>
+          <p class="mt-2 text-sm text-stone-700">{o.d}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 text-sm text-stone-500">{s.organicNote}</p>
   </section>
 
   <section class="container-x mt-14">
@@ -79,7 +99,37 @@ const ring = (v: number) => `background:conic-gradient(#a9b85a ${v * 3.6}deg,#4c
       ))}
     </div>
     <p class="mt-6 text-sm text-stone-500">{s.note}</p>
-    <a href={contact} class="btn-primary mt-6">{s.cta}</a>
   </section>
-  <CtaBand lang={lang} />
+
+  <section id="analisi" class="scroll-mt-20 bg-olive-50 py-14 mt-14">
+    <div class="container-x grid gap-10 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <h2 class="text-2xl font-bold text-stone-900">{f.title}</h2>
+        <p class="mt-3 text-stone-600">{f.intro}</p>
+        <h3 class="mt-6 font-semibold text-stone-900">{f.receiveTitle}</h3>
+        <ul class="mt-3 flex flex-col gap-2">
+          {f.receive.map((r) => <li class="flex gap-2 text-sm"><span class="text-olive-600">✓</span>{r}</li>)}
+        </ul>
+      </div>
+      <form id="contact" class="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:col-span-3" method="POST" action="/api/contact" data-email={company.email} data-w3f={w3fKey}>
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="service" value={f.service} />
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="text-sm font-medium">{c.name}<input required name="name" autocomplete="name" class={field} /></label>
+          <label class="text-sm font-medium">{c.email}<input required type="email" name="email" autocomplete="email" class={field} /></label>
+        </div>
+        <label class="text-sm font-medium">{f.site}<input required name="site_url" inputmode="url" autocomplete="url" placeholder={f.sitePh} class={field} /></label>
+        <label class="text-sm font-medium">{f.area}<textarea required name="message" rows="3" placeholder={f.areaPh} class={field}></textarea></label>
+        <label class="text-sm font-medium">{f.competitors}<textarea name="competitors" rows="2" placeholder={f.competitorsPh} class={field}></textarea></label>
+        <div id="turnstile" data-sitekey={sitekey} data-action="contact" data-language={lang}></div>
+        <p class="text-xs text-stone-500">{c.privacy} <a class="underline" href={href(lang, 'privacy')}>{t.footer.privacy.toLowerCase()}</a>.</p>
+        <button type="submit" class="btn-primary self-start" data-sending={c.sending}>{f.send}</button>
+        <p id="result" class="text-sm" role="status" aria-live="polite" data-ok={f.ok} data-ko={c.ko}></p>
+      </form>
+    </div>
+  </section>
+  <FormScript />
 </Base>
