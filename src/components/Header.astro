@@ -3,7 +3,7 @@ import { ui, languages, langs, href, type Lang, type Page } from '../i18n/ui';
 interface Props { lang: Lang; page: Page }
 const { lang, page } = Astro.props;
 const t = ui[lang];
-const items = (['services', 'agencies', 'projects', 'about'] as const).map((p) => ({ p, label: t.nav[p] }));
+const items = (['services', 'seo', 'agencies', 'projects', 'about'] as const).map((p) => ({ p, label: t.nav[p] }));
 ---
 <header class="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
   <div class="container-x flex h-16 items-center justify-between gap-4">
