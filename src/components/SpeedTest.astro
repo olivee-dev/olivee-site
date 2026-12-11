@@ -9,7 +9,7 @@ const t = s.test;
 const formUrl = href(lang, 'seo');
 ---
 <div class="speedtest rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8" data-lang={lang} data-form={formUrl}
-  data-invalid={t.invalid} data-busy={t.busy} data-failed={t.failed} data-running={t.running} data-none={t.noProblems}>
+  data-invalid={t.invalid} data-busy={t.busy} data-failed={t.failed} data-running={t.running} data-none={t.noProblems} data-cta={t.ctaTitle} data-greatcta={t.greatCta}>
   <h2 class="text-2xl font-bold text-stone-900">{t.title}</h2>
   <p class="mt-2 text-stone-600">{t.intro}</p>
   <form class="st-form mt-5 flex flex-col gap-3 sm:flex-row">
@@ -31,10 +31,16 @@ const formUrl = href(lang, 'seo');
       ))}
     </div>
     <p class="st-metrics mt-5 text-center text-sm font-semibold text-stone-700"></p>
-    <h3 class="mt-6 font-semibold text-stone-900">{t.problemsTitle}</h3>
-    <ul class="st-problems mt-3 flex flex-col gap-2 text-sm"></ul>
+    <div class="st-great mt-6 hidden rounded-xl border border-green-200 bg-green-50 p-5">
+      <p class="font-semibold text-green-800">✓ {t.greatTitle}</p>
+      <p class="mt-2 text-sm text-green-900">{t.greatText}</p>
+    </div>
+    <div class="st-issues">
+      <h3 class="mt-6 font-semibold text-stone-900">{t.problemsTitle}</h3>
+      <ul class="st-problems mt-3 flex flex-col gap-2 text-sm"></ul>
+    </div>
     <div class="mt-6 rounded-xl bg-olive-50 p-5">
-      <p class="font-semibold text-olive-900">{t.ctaTitle}</p>
+      <p class="st-ctatitle font-semibold text-olive-900">{t.ctaTitle}</p>
       <a href={formUrl + '#analisi'} class="st-cta btn-primary mt-3">{t.cta}</a>
     </div>
     <p class="mt-4 text-xs text-stone-500">{t.source}</p>
@@ -68,6 +74,11 @@ const formUrl = href(lang, 'seo');
           (ring.querySelector('.st-val') as HTMLElement).style.color = colour(v);
         });
         (box.querySelector('.st-metrics') as HTMLElement).textContent = `First Contentful Paint ${d.metrics.fcp} · Largest Contentful Paint ${d.metrics.lcp} · Total Blocking Time ${d.metrics.tbt}`;
+        // All scores 90+ (Google's green band): congratulate instead of listing minor hints.
+        const great = vals.every((v) => v >= 90);
+        box.querySelector('.st-great')!.classList.toggle('hidden', !great);
+        box.querySelector('.st-issues')!.classList.toggle('hidden', great);
+        (box.querySelector('.st-ctatitle') as HTMLElement).textContent = great ? box.dataset.greatcta! : box.dataset.cta!;
         const list = box.querySelector('.st-problems') as HTMLElement;
         list.replaceChildren();
         const items: string[] = d.problems.length ? d.problems : [box.dataset.none!];

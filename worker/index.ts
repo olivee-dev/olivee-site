@@ -197,6 +197,8 @@ async function handleSpeed(request: Request, env: Env, ctx: { waitUntil(p: Promi
   // Problems: failing audits of the performance and SEO categories (metrics excluded), biggest impact first.
   const problems: { title: string; weight: number }[] = [];
   for (const c of ['performance', 'seo']) {
+    // Only categories outside Google's green band (90+): a 100 with minor hints is not a problem worth showing.
+    if ((lr.categories[c]?.score ?? 0) >= 0.9) continue;
     for (const ref of lr.categories[c]?.auditRefs ?? []) {
       if (ref.group === 'metrics') continue;
       const a = lr.audits[ref.id];
